@@ -43,7 +43,39 @@ def matrix_ready(ctx):
 
 
 # ---------- пункт 2: создание массива ----------
-# (будет реализовано в ветке feature/fill-matrix)
+def fill_by_hand(n_rows, n_cols):
+    matrix = np.zeros((n_rows, n_cols), dtype=int)
+    for i in range(n_rows):
+        for j in range(n_cols):
+            matrix[i, j] = ask_int(f"Элемент (строка {i + 1}, столбец {j + 1}): ")
+    return matrix
+
+
+def fill_random(n_rows, n_cols):
+    return np.random.randint(0, 101, size=(n_rows, n_cols))  # 0..100 включительно
+
+
+def menu_fill(ctx):
+    if ctx["dims"] is None:
+        print("Сначала введите размер массива (пункт 1).")
+        return
+    n_rows, n_cols = ctx["dims"]
+    while True:
+        print("\n1. Вручную")
+        print("2. Автоматически (случайные числа 0..100)")
+        print("3. Назад")
+        pick = input("Выберите способ: ").strip()
+        if pick == "1":
+            ctx["matrix"] = fill_by_hand(n_rows, n_cols)
+            print("Массив создан.")
+            return
+        if pick == "2":
+            ctx["matrix"] = fill_random(n_rows, n_cols)
+            print("Массив создан.")
+            return
+        if pick == "3":
+            return
+        print("Нет такого пункта, попробуйте ещё раз.")
 
 
 # ---------- пункт 3: просмотр массива ----------
@@ -93,7 +125,7 @@ def menu_tasks(ctx):
 
 MENU_HANDLERS = {
     "1": stub_item,
-    "2": stub_item,
+    "2": menu_fill,
     "3": stub_item,
     "4": menu_tasks,
     "5": stub_item,
