@@ -39,7 +39,12 @@ def matrix_ready(ctx):
 
 
 # ---------- пункт 1: ввод размера ----------
-# (будет реализовано в ветке feature/set-dims)
+def menu_set_dims(ctx):
+    n_rows = ask_int("Количество строк (высота): ", lo=1)
+    n_cols = ask_int("Количество столбцов (ширина): ", lo=1)
+    ctx["dims"] = (n_rows, n_cols)
+    ctx["matrix"] = None  # старый массив больше не подходит по размеру
+    print(f"Размер установлен: {n_rows} x {n_cols}. Теперь создайте массив.")
 
 
 # ---------- пункт 2: создание массива ----------
@@ -92,7 +97,7 @@ def menu_tasks(ctx):
 # (будет реализовано в ветке feature/quit-program)
 
 MENU_HANDLERS = {
-    "1": stub_item,
+    "1": menu_set_dims,
     "2": stub_item,
     "3": stub_item,
     "4": menu_tasks,
