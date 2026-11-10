@@ -129,13 +129,8 @@ def menu_tasks(ctx):
 # (будет реализовано в ветке feature/quit-program)
 
 MENU_HANDLERS = {
-<<<<<<< HEAD
-    "1": stub_item,
-    "2": menu_fill,
-=======
     "1": menu_set_dims,
-    "2": stub_item,
->>>>>>> feature/set-dims
+    "2": menu_fill,
     "3": stub_item,
     "4": menu_tasks,
     "5": stub_item,
