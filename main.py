@@ -1,0 +1,120 @@
+"""Приложение для работы с двумерным массивом (меню, NumPy)."""
+import sys
+
+import numpy as np
+
+# ---------- состояние программы ----------
+# dims   - кортеж (строки, столбцы) или None
+# matrix - массив NumPy или None
+
+
+def stub_item(ctx):
+    print("Этот пункт меню пока не реализован.")
+
+
+def ask_int(question, lo=None, hi=None):
+    """Запрашивает целое число, пока пользователь не введёт корректное."""
+    while True:
+        raw = input(question).strip()
+        try:
+            item = int(raw)
+        except ValueError:
+            print("Нужно ввести целое число.")
+            continue
+        if lo is not None and item < lo:
+            print(f"Число должно быть не меньше {lo}.")
+            continue
+        if hi is not None and item > hi:
+            print(f"Число должно быть не больше {hi}.")
+            continue
+        return item
+
+
+def matrix_ready(ctx):
+    """Проверяет, что массив уже создан."""
+    if ctx["matrix"] is None:
+        print("Сначала создайте массив (пункты 1 и 2 главного меню).")
+        return False
+    return True
+
+
+# ---------- пункт 1: ввод размера ----------
+# (будет реализовано в ветке feature/set-dims)
+
+
+# ---------- пункт 2: создание массива ----------
+# (будет реализовано в ветке feature/fill-matrix)
+
+
+# ---------- пункт 3: просмотр массива ----------
+# (будет реализовано в ветке feature/show-matrix)
+
+
+# ---------- пункт 4: функции обработки массива ----------
+# (функция 1 - ветка feature/task-negative-indexes)
+
+# (функция 2 - ветка feature/task-odd-cross-sum)
+
+# (функция 3 - ветка feature/task-max-row-sum)
+
+# (функция 4 - ветка feature/task-max-col-sum)
+
+# (функция 5 - ветка feature/task-positive-no-zero-rows)
+
+TASKS = {
+    "1": ("Вывод индексов отрицательных элементов массива", stub_item),
+    "2": ("Сумма элементов на пересечении строк и столбцов с нечётными индексами", stub_item),
+    "3": ("Строка с максимальной суммой элементов", stub_item),
+    "4": ("Столбец с максимальной суммой элементов", stub_item),
+    "5": ("Сумма положительных элементов в строках, не содержащих нулей", stub_item),
+}
+
+
+def menu_tasks(ctx):
+    """Подменю выполнения функций."""
+    if not matrix_ready(ctx):
+        return
+    while True:
+        print("\n--------- ФУНКЦИИ ---------")
+        for num, (caption, _) in TASKS.items():
+            print(f"{num}. {caption}")
+        print("0. Назад")
+        pick = input("Выберите функцию: ").strip()
+        if pick == "0":
+            return
+        if pick in TASKS:
+            TASKS[pick][1](ctx)
+        else:
+            print("Нет такого пункта, попробуйте ещё раз.")
+
+
+# ---------- пункт 5: выход ----------
+# (будет реализовано в ветке feature/quit-program)
+
+MENU_HANDLERS = {
+    "1": stub_item,
+    "2": stub_item,
+    "3": stub_item,
+    "4": menu_tasks,
+    "5": stub_item,
+}
+
+
+def main():
+    ctx = {"dims": None, "matrix": None}
+    while True:
+        print("\n------------------ МЕНЮ ------------------")
+        print("1. Ввод размера массива")
+        print("2. Создание массива")
+        print("3. Просмотр созданного массива")
+        print("4. Выполнение функций")
+        print("5. Выход")
+        pick = input("Выберите пункт меню: ").strip()
+        if pick in MENU_HANDLERS:
+            MENU_HANDLERS[pick](ctx)
+        else:
+            print("Нет такого пункта, попробуйте ещё раз.")
+
+
+if __name__ == "__main__":
+    main()
