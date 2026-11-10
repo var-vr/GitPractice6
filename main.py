@@ -84,7 +84,13 @@ def menu_fill(ctx):
 
 
 # ---------- пункт 3: просмотр массива ----------
-# (будет реализовано в ветке feature/show-matrix)
+def menu_show(ctx):
+    if not matrix_ready(ctx):
+        return
+    print("------ Ваш массив: ------")
+    for line in ctx["matrix"]:
+        print(" ".join(f"{item:4d}" for item in line))
+    print("-------------------------")
 
 
 # ---------- пункт 4: функции обработки массива ----------
@@ -131,7 +137,7 @@ def menu_tasks(ctx):
 MENU_HANDLERS = {
     "1": menu_set_dims,
     "2": menu_fill,
-    "3": stub_item,
+    "3": menu_show,
     "4": menu_tasks,
     "5": stub_item,
 }
