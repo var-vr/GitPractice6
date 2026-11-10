@@ -94,7 +94,19 @@ def menu_show(ctx):
 
 
 # ---------- пункт 4: функции обработки массива ----------
-# (функция 1 - ветка feature/task-negative-indexes)
+def negative_indexes(ctx):
+    matrix = ctx["matrix"]
+    found = []
+    for i in range(matrix.shape[0]):
+        for j in range(matrix.shape[1]):
+            if matrix[i, j] < 0:
+                found.append((i, j))
+    if found:
+        print("Индексы отрицательных элементов (строка, столбец):")
+        for i, j in found:
+            print(f"  [{i}][{j}] = {int(matrix[i, j])}")
+    else:
+        print("Отрицательных элементов нет.")
 
 # (функция 2 - ветка feature/task-odd-cross-sum)
 
@@ -105,7 +117,7 @@ def menu_show(ctx):
 # (функция 5 - ветка feature/task-positive-no-zero-rows)
 
 TASKS = {
-    "1": ("Вывод индексов отрицательных элементов массива", stub_item),
+    "1": ("Вывод индексов отрицательных элементов массива", negative_indexes),
     "2": ("Сумма элементов на пересечении строк и столбцов с нечётными индексами", stub_item),
     "3": ("Строка с максимальной суммой элементов", stub_item),
     "4": ("Столбец с максимальной суммой элементов", stub_item),
