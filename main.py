@@ -156,6 +156,7 @@ def positive_in_no_zero_rows(ctx):
     if skipped_rows:
         print("Пропущены строки с нулями:", ", ".join(map(str, skipped_rows)))
 
+
 TASKS = {
     "1": ("Вывод индексов отрицательных элементов массива", negative_indexes),
     "2": ("Сумма элементов на пересечении строк и столбцов с нечётными индексами", odd_cross_sum),
@@ -184,14 +185,17 @@ def menu_tasks(ctx):
 
 
 # ---------- пункт 5: выход ----------
-# (будет реализовано в ветке feature/quit-program)
+def menu_quit(ctx):
+    print("Работа программы завершена.")
+    sys.exit(0)
+
 
 MENU_HANDLERS = {
     "1": menu_set_dims,
     "2": menu_fill,
     "3": menu_show,
     "4": menu_tasks,
-    "5": stub_item,
+    "5": menu_quit,
 }
 
 
