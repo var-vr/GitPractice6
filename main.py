@@ -125,11 +125,16 @@ def odd_cross_sum(ctx):
 def max_row_sum(ctx):
     matrix = ctx["matrix"]
     line_sums = matrix.sum(axis=1)
-    best = int(line_sums.argmax())  # первая из строк с наибольшей суммой
+    best = int(line_sums.argmax())
     print(f"Наибольшая сумма элементов ({int(line_sums[best])}) в строке {best + 1}:")
     print(" ".join(map(str, matrix[best])))
 
-# (функция 4 - ветка feature/task-max-col-sum)
+def max_col_sum(ctx):
+    matrix = ctx["matrix"]
+    col_sums = matrix.sum(axis=0)
+    best = int(col_sums.argmax())  # первый из столбцов с наибольшей суммой
+    print(f"Наибольшая сумма элементов ({int(col_sums[best])}) в столбце {best + 1}:")
+    print(" ".join(str(int(matrix[i, best])) for i in range(matrix.shape[0])))
 
 # (функция 5 - ветка feature/task-positive-no-zero-rows)
 
@@ -137,7 +142,7 @@ TASKS = {
     "1": ("Вывод индексов отрицательных элементов массива", negative_indexes),
     "2": ("Сумма элементов на пересечении строк и столбцов с нечётными индексами", odd_cross_sum),
     "3": ("Строка с максимальной суммой элементов", max_row_sum),
-    "4": ("Столбец с максимальной суммой элементов", stub_item),
+    "4": ("Столбец с максимальной суммой элементов", max_col_sum),
     "5": ("Сумма положительных элементов в строках, не содержащих нулей", stub_item),
 }
 
