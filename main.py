@@ -187,7 +187,7 @@ def menu_quit(ctx):
 
 
 MENU_HANDLERS = {
-    "1": menu_set_dims,
+    "1": menu_tasks, 
     "2": menu_fill,
     "3": menu_show,
     "4": menu_tasks,
