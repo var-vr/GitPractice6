@@ -3,10 +3,6 @@ import sys
 
 import numpy as np
 
-# ---------- состояние программы ----------
-# dims   - кортеж (строки, столбцы) или None
-# matrix - массив NumPy или None
-
 
 def stub_item(ctx):
     print("Этот пункт меню пока не реализован.")
@@ -38,7 +34,7 @@ def matrix_ready(ctx):
     return True
 
 
-# ---------- пункт 1: ввод размера ----------
+#   пункт 1: ввод размера
 def menu_set_dims(ctx):
     n_rows = ask_int("Количество строк (высота): ", lo=1)
     n_cols = ask_int("Количество столбцов (ширина): ", lo=1)
@@ -47,7 +43,7 @@ def menu_set_dims(ctx):
     print(f"Размер установлен: {n_rows} x {n_cols}. Теперь создайте массив.")
 
 
-# ---------- пункт 2: создание массива ----------
+#   пункт 2: создание массива
 def fill_by_hand(n_rows, n_cols):
     matrix = np.zeros((n_rows, n_cols), dtype=int)
     for i in range(n_rows):
@@ -57,7 +53,7 @@ def fill_by_hand(n_rows, n_cols):
 
 
 def fill_random(n_rows, n_cols):
-    return np.random.randint(0, 101, size=(n_rows, n_cols))  # 0..100 включительно
+    return np.random.randint(-100, 101, size=(n_rows, n_cols))  # -100..100 включительно
 
 
 def menu_fill(ctx):
@@ -67,7 +63,7 @@ def menu_fill(ctx):
     n_rows, n_cols = ctx["dims"]
     while True:
         print("\n1. Вручную")
-        print("2. Автоматически (случайные числа 0..100)")
+        print("2. Автоматически (случайные числа -100..100)")
         print("3. Назад")
         pick = input("Выберите способ: ").strip()
         if pick == "1":
@@ -83,7 +79,7 @@ def menu_fill(ctx):
         print("Нет такого пункта, попробуйте ещё раз.")
 
 
-# ---------- пункт 3: просмотр массива ----------
+#  пункт 3: просмотр массива
 def menu_show(ctx):
     if not matrix_ready(ctx):
         return
@@ -93,7 +89,7 @@ def menu_show(ctx):
     print("-------------------------")
 
 
-# ---------- пункт 4: функции обработки массива ----------
+# пункт 4: функции обработки массива
 def negative_indexes(ctx):
     matrix = ctx["matrix"]
     found = []
@@ -184,7 +180,7 @@ def menu_tasks(ctx):
             print("Нет такого пункта, попробуйте ещё раз.")
 
 
-# ---------- пункт 5: выход ----------
+#   пункт 5: выход
 def menu_quit(ctx):
     print("Работа программы завершена.")
     sys.exit(0)
