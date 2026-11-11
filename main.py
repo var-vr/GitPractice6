@@ -186,29 +186,15 @@ def menu_quit(ctx):
     sys.exit(0)
 
 
-# MENU_HANDLERS = {
-#     "1": menu_set_dims,
-#     "2": menu_fill,
-#     "3": menu_show,
-#     "4": menu_tasks,
-#     "5": menu_quit,
-# }
-
-# MENU_HANDLERS = {
-#     "1": menu_tasks,
-#     "2": menu_fill,
-#     "3": menu_show,
-#     "4": menu_tasks,
-#     "5": menu_quit,
-# }
-
 MENU_HANDLERS = {
     "1": menu_set_dims,
-    "2": menu_tasks,     
+    "2": menu_fill,
     "3": menu_show,
     "4": menu_tasks,
     "5": menu_quit,
 }
+
+
 
 def main():
     ctx = {"dims": None, "matrix": None}
